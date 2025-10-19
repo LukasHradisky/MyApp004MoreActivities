@@ -13,7 +13,6 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Nastavení top baru
         setSupportActionBar(binding.toolbar)
         supportActionBar?.title = "Hlavní aktivita"
 

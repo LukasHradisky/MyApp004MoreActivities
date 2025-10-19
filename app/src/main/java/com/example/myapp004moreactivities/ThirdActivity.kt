@@ -13,12 +13,10 @@ class ThirdActivity : AppCompatActivity() {
         binding = ActivityThirdBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Nastavení top baru
         setSupportActionBar(binding.toolbar)
         supportActionBar?.title = "Třetí aktivita"
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        // Načtení dat z intentu
         val nickname = intent.getStringExtra("USER_NICKNAME") ?: "Neznámý"
         val email = intent.getStringExtra("USER_EMAIL") ?: "Neznámý"
         val age = intent.getStringExtra("USER_AGE") ?: "Neznámý"
@@ -41,7 +39,6 @@ class ThirdActivity : AppCompatActivity() {
             if (salutation.isEmpty()) {
                 Toast.makeText(this, "Prosím vyplňte oslovení", Toast.LENGTH_SHORT).show()
             } else {
-                // Zobrazení finálního shrnutí
                 val finalMessage = """
                     Odeslané údaje:
                     
@@ -56,13 +53,11 @@ class ThirdActivity : AppCompatActivity() {
 
                 Toast.makeText(this, "Data byla úspěšně odeslána!", Toast.LENGTH_LONG).show()
 
-                // Ukončení aplikace nebo návrat na hlavní obrazovku
                 finishAffinity()
             }
         }
 
         binding.btnBack.setOnClickListener {
-            // Návrat zpět na druhou aktivitu
             finish()
         }
     }

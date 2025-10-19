@@ -13,12 +13,10 @@ class SecondActivity : AppCompatActivity() {
         binding = ActivitySecondBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Nastavení top baru
         setSupportActionBar(binding.toolbar)
         supportActionBar?.title = "Druhá aktivita"
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        // Načtení dat z intentu
         val nickname = intent.getStringExtra("NICK_NAME") ?: "Nevyplněno"
         val email = intent.getStringExtra("EMAIL") ?: "Nevyplněno"
         val age = intent.getStringExtra("AGE") ?: "Nevyplněno"
@@ -34,7 +32,7 @@ class SecondActivity : AppCompatActivity() {
         """.trimIndent()
 
         binding.btnThirdAct.setOnClickListener {
-            // Kontrola, že data nejsou prázdná
+
             if (nickname.isEmpty() || nickname == "Nevyplněno") {
                 binding.twInfo.text = "Chyba: Nejsou k dispozici žádná data. Vraťte se na hlavní aktivitu."
                 return@setOnClickListener
